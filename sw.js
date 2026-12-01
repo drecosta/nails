@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wbbm-pwa-v4';
+const CACHE_NAME = 'wbbm-pwa-v5';
 const SCOPE = self.registration.scope;
 
 const CORE_ASSETS = [
@@ -17,7 +17,12 @@ const CORE_ASSETS = [
   'images/gallery-3.svg',
   'images/gallery-4.svg',
   'images/gallery-5.svg',
-  'images/gallery-6.svg'
+  'images/gallery-6.svg',
+  'fonts/playfair-display.regular.ttf',
+  'fonts/playfair-display.italic.ttf',
+  'fonts/playfair-display.bold.ttf',
+  'fonts/playfair-display.bold-italic.ttf',
+  'fonts/playfair-display.black-italic.ttf'
 ].map((path) => new URL(path, SCOPE).toString());
 
 self.addEventListener('install', (event) => {

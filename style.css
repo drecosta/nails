@@ -5,6 +5,46 @@
     -webkit-tap-highlight-color: transparent;
 }
 
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('fonts/playfair-display.regular.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('fonts/playfair-display.italic.ttf') format('truetype');
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('fonts/playfair-display.bold.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('fonts/playfair-display.bold-italic.ttf') format('truetype');
+    font-style: italic;
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('fonts/playfair-display.black-italic.ttf') format('truetype');
+    font-style: italic;
+    font-weight: 900;
+    font-display: swap;
+}
+
 :root {
     color-scheme: only light;
     --primary: #ec4899;
@@ -27,7 +67,7 @@ html {
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Playfair Display', serif;
     line-height: 1.7;
     color: var(--text-dark);
     overflow-x: hidden;
@@ -102,10 +142,11 @@ body {
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    font-family: 'Great Vibes', cursive;
+    font-family: 'Playfair Display', serif;
     font-size: clamp(1.4rem, 4vw, 2rem);
     color: var(--primary);
-    font-weight: 400;
+    font-weight: 700;
+    font-style: italic;
     letter-spacing: 0.5px;
     text-shadow: 1px 1px 2px rgba(236, 72, 153, 0.1);
 }
@@ -131,6 +172,8 @@ body {
     color: var(--primary-dark);
     -webkit-text-fill-color: var(--primary-dark);
     margin-left: 0.2rem;
+    font-weight: 400;
+    font-style: italic;
 }
 
 .nav-menu {
@@ -258,12 +301,13 @@ body {
 }
 
 .hero-title {
-    font-family: 'Great Vibes', cursive;
+    font-family: 'Playfair Display', serif;
     font-size: clamp(3rem, 10vw, 6rem);
     color: white;
     margin-bottom: 1rem;
     text-shadow: 3px 3px 15px rgba(190, 24, 93, 0.6);
-    font-weight: 400;
+    font-weight: 900;
+    font-style: italic;
     line-height: 1.1;
     letter-spacing: 2px;
 }
@@ -296,7 +340,7 @@ body {
     transition: all 0.4s cubic-bezier(175, 85, 32, 1.275);
     border: none;
     cursor: pointer;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Playfair Display', serif;
     position: relative;
     overflow: hidden;
     white-space: nowrap;
@@ -418,14 +462,14 @@ section {
 }
 
 .section-title {
-    font-family: 'Great Vibes', cursive;
+    font-family: 'Playfair Display', serif;
     font-size: clamp(2.5rem, 7vw, 4rem);
     margin-bottom: 0.8rem;
     background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    font-weight: 400;
+    font-weight: 700;
     line-height: 1.2;
     position: relative;
 }
@@ -915,7 +959,7 @@ section {
     padding: 14px 18px;
     border: 2px solid #fce7f3;
     border-radius: 14px;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Playfair Display', serif;
     font-size: 0.95rem;
     transition: all 0.3s ease;
     background: #fef7f7;
