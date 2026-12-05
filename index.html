@@ -202,7 +202,7 @@
                     <p class="section-intro">A small collection of colour, shape and finish. Your next set can be a starting point—or something entirely your own.</p>
                 </div>
 
-                <div class="portfolio-grid">
+                <div class="portfolio-grid" id="portfolioGrid">
                     <figure class="portfolio-card portfolio-card-large">
                         <div class="portfolio-image"><img src="images/gallery-porcelain.jpg" alt="Natural, softly polished manicure in warm neutral tones" loading="lazy"></div>
                         <figcaption><span>01 / Soft neutrals</span><span>Quietly classic</span></figcaption>
@@ -342,7 +342,7 @@
         </div>
         <div class="container footer-bottom">
             <span>© 2026 Where Beauty Blooms by Megan</span>
-            <span>Image inspiration: <a href="https://unsplash.com/@jd_chon" target="_blank" rel="noopener noreferrer">Chelson Tamares</a>, <a href="https://unsplash.com/@jojobean24" target="_blank" rel="noopener noreferrer">Jodene Isakowitz</a>, <a href="https://unsplash.com/@b_elena" target="_blank" rel="noopener noreferrer">Bryony Elena</a>, <a href="https://unsplash.com/@newleonin" target="_blank" rel="noopener noreferrer">Patrícia Hellinger</a>, <a href="https://unsplash.com/@shalom_ej" target="_blank" rel="noopener noreferrer">Shalom Ejiofor</a> / Unsplash</span>
+            <span id="photoCredits"></span>
         </div>
     </footer>
 
@@ -464,6 +464,12 @@
             repairs: { id: 'repairs', name: 'Nail Repair', bookingLabel: 'Repairs', description: 'Repair pricing is per nail.', price: 20, priceUnit: 'nail', durationMinutes: 30, category: 'extensions', active: true },
             somethingElse: { id: 'somethingElse', name: 'Something Else', bookingLabel: 'Something Else', description: 'Have an idea in mind? Add a note for Megan.', price: null, priceUnit: '', durationMinutes: 60, category: 'other', active: true }
         };
+        const DEFAULT_GALLERY = [
+            { id: 'default-porcelain', src: 'images/gallery-porcelain.jpg', alt: 'Natural, softly polished manicure in warm neutral tones', label: '01 / Soft neutrals', caption: 'Quietly classic', creditName: 'Jodene Isakowitz', creditUrl: 'https://unsplash.com/@jojobean24', visible: true },
+            { id: 'default-tortoise', src: 'images/gallery-tortoise.jpg', alt: 'Glossy dark manicure with tortoiseshell accent nails', label: '02 / Tortoiseshell', caption: 'A little contrast', creditName: 'Bryony Elena', creditUrl: 'https://unsplash.com/@b_elena', visible: true },
+            { id: 'default-mauve', src: 'images/gallery-mauve.jpg', alt: 'Mauve and cream manicure with subtle shimmer accents', label: '03 / Mauve study', caption: 'Colour, considered', creditName: 'Patrícia Hellinger', creditUrl: 'https://unsplash.com/@newleonin', visible: true },
+            { id: 'default-cream', src: 'images/gallery-cream.jpg', alt: 'Sheer cream manicure in soft natural light', label: '04 / Barely there', caption: 'Simple, beautifully done', creditName: 'Shalom Ejiofor', creditUrl: 'https://unsplash.com/@shalom_ej', visible: true }
+        ];
         const SERVICE_GROUPS = [
             { id: 'hands', number: '01', title: 'Hands & manicures', description: 'Care, colour and the finishing touches.' },
             { id: 'extensions', number: '02', title: 'Extensions & detail', description: 'Shape, length and a little more personality.' },
@@ -471,7 +477,7 @@
             { id: 'other', number: '04', title: 'Something personal', description: 'Not sure what to choose? Tell Megan.' }
         ];
         const CLOSED_HOURS = Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map(day => [String(day), { closed: true, open: '09:00', close: '17:00' }]));
-        let settings = { bookingEnabled: false, hours: CLOSED_HOURS, dateOverrides: {}, services: Object.values(DEFAULT_SERVICES) };
+        let settings = { bookingEnabled: false, hours: CLOSED_HOURS, dateOverrides: {}, services: Object.values(DEFAULT_SERVICES), gallery: DEFAULT_GALLERY };
         let settingsLoaded = false;
         let settingsLoadError = false;
         let availabilityRequest = 0;
@@ -505,7 +511,8 @@
                 bookingEnabled: value?.bookingEnabled === true,
                 hours: { ...CLOSED_HOURS, ...(value?.hours || {}) },
                 dateOverrides: value?.dateOverrides || {},
-                services: Object.values(serviceMap)
+                services: Object.values(serviceMap),
+                gallery: Array.isArray(value?.gallery) ? value.gallery : DEFAULT_GALLERY
             };
         }
 
@@ -565,6 +572,38 @@
             }).join('');
             bookingService.innerHTML = '<option value="">Choose a service</option>' + options;
             if (activeServices.some(service => service.id === previousValue)) bookingService.value = previousValue;
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('portfolioGrid');
+            const visibleItems = (settings.gallery || DEFAULT_GALLERY).filter(item => item && item.visible !== false && item.src);
+            const layouts = ['portfolio-card-large', 'portfolio-card-offset', 'portfolio-card-third', 'portfolio-card-wide'];
+
+            if (!visibleItems.length) {
+                grid.innerHTML = '<p class="portfolio-note">Megan is refreshing the gallery. Please check back soon.</p>';
+                return;
+            }
+
+            grid.innerHTML = visibleItems.map((item, index) => `
+                <figure class="portfolio-card ${layouts[index % layouts.length]}">
+                    <div class="portfolio-image">
+                        <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.alt || 'Nail work by Megan')}" loading="lazy">
+                    </div>
+                    <figcaption>
+                        <span>${escapeHtml(item.label || `Work ${String(index + 1).padStart(2, '0')}`)}</span>
+                        <span>${escapeHtml(item.caption || '')}</span>
+                    </figcaption>
+                </figure>
+            `).join('');
+
+            const credits = [...new Map(visibleItems
+                .filter(item => item.creditName && item.creditUrl)
+                .map(item => [item.creditUrl, { name: item.creditName, url: item.creditUrl }])
+            ).values()];
+            const creditsNode = document.getElementById('photoCredits');
+            creditsNode.innerHTML = credits.length
+                ? `Image inspiration: ${credits.map(credit => `<a href="${escapeHtml(credit.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(credit.name)}</a>`).join(', ')} / Unsplash`
+                : 'Photographs and nail art by Megan';
         }
 
         function localDateKey(date = new Date()) {
@@ -693,6 +732,7 @@
         }
 
         renderServiceMenu();
+        renderGallery();
         bookingDate.min = localDateKey();
         bookingService.addEventListener('change', refreshAvailability);
         bookingDate.addEventListener('change', refreshAvailability);
@@ -703,6 +743,7 @@
             settingsLoaded = true;
             settingsLoadError = false;
             renderServiceMenu();
+            renderGallery();
             refreshAvailability();
         }, error => {
             console.error('Could not load booking settings:', error);
