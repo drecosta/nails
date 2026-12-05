@@ -280,11 +280,11 @@
                             <div class="form-row">
                                 <div class="form-group">
                                     <label for="bookingName">Your name</label>
-                                    <input type="text" id="bookingName" name="name" placeholder="How should I address you?" autocomplete="name" required>
+                                    <input type="text" id="bookingName" name="name" maxlength="100" placeholder="How should I address you?" autocomplete="name" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="bookingPhone">Phone number</label>
-                                    <input type="tel" id="bookingPhone" name="phone" placeholder="Best number to reach you" autocomplete="tel" required>
+                                    <input type="tel" id="bookingPhone" name="phone" maxlength="30" placeholder="Best number to reach you" autocomplete="tel" required>
                                 </div>
                             </div>
                             <div class="form-group">
@@ -313,7 +313,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="bookingMessage">A note for Megan <span class="label-optional">optional</span></label>
-                                <textarea id="bookingMessage" name="message" placeholder="Inspiration, a colour you love, or anything else I should know…" rows="4"></textarea>
+                                <textarea id="bookingMessage" name="message" maxlength="1000" placeholder="Inspiration, a colour you love, or anything else I should know…" rows="4"></textarea>
                             </div>
                             <button type="submit" class="button button-dark button-submit">Send appointment request <span aria-hidden="true">↗</span></button>
                             <p class="form-privacy">Your details are used only to follow up about this appointment request.</p>
