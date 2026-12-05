@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wbbm-pwa-v5';
+const CACHE_NAME = 'wbbm-pwa-v6';
 const SCOPE = self.registration.scope;
 
 const CORE_ASSETS = [
@@ -11,13 +11,11 @@ const CORE_ASSETS = [
   'icons/icon-512.png',
   'icons/icon-180.png',
   'icons/favicon-32.png',
-  'images/hero-bg.svg',
-  'images/gallery-1.svg',
-  'images/gallery-2.svg',
-  'images/gallery-3.svg',
-  'images/gallery-4.svg',
-  'images/gallery-5.svg',
-  'images/gallery-6.svg',
+  'images/editorial-hero.jpg',
+  'images/gallery-porcelain.jpg',
+  'images/gallery-tortoise.jpg',
+  'images/gallery-mauve.jpg',
+  'images/gallery-cream.jpg',
   'fonts/playfair-display.regular.ttf',
   'fonts/playfair-display.italic.ttf',
   'fonts/playfair-display.bold.ttf',

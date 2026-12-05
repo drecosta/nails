@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <title>Where Beauty Blooms By Megan | Nail Artist</title>
-    <meta name="description" content="Nail art by Megan - browse services, view the gallery, and book your appointment.">
-    <meta name="theme-color" content="#ec4899">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Where Beauty Blooms by Megan | Nail Artist</title>
+    <meta name="description" content="Thoughtful manicures, considered colour and hand-finished nail art by Megan. Explore the service menu and request your appointment.">
+    <meta name="theme-color" content="#f5efe5">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,364 +14,353 @@
     <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
     <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="icons/icon-180.png">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Floating flowers -->
-    <div class="floating-flower flower1"></div>
-    <div class="floating-flower flower2"></div>
-    <div class="floating-flower flower3"></div>
-    <div class="floating-flower flower4"></div>
-    <div class="floating-flower flower5"></div>
+    <header class="site-header">
+        <nav class="nav-shell" aria-label="Main navigation">
+            <a class="brand" href="#home">
+                <span class="brand-monogram" aria-hidden="true">WB</span>
+                <span class="brand-copy">
+                    <span class="brand-name">Where Beauty Blooms</span>
+                    <span class="brand-byline">by Megan <span aria-hidden="true">·</span> nail artist</span>
+                </span>
+            </a>
 
-    <header>
-        <nav class="navbar">
-            <div class="nav-container">
-                <h1 class="logo">
-                    <span class="logo-text">Where Beauty Blooms</span>
-                    <span class="logo-by">by Megan</span>
-                </h1>
-                <div class="menu-toggle" id="mobile-menu" aria-label="Toggle menu">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </div>
-                <ul class="nav-menu" id="nav-menu">
-                    <li class="nav-item">
-                        <a href="#home" class="nav-link">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#services" class="nav-link">Services</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#gallery" class="nav-link">Gallery</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#contact" class="nav-link">Book Now</a>
-                    </li>
-                </ul>
-            </div>
+            <button class="menu-toggle" id="mobile-menu" type="button" aria-label="Open menu" aria-controls="nav-menu" aria-expanded="false">
+                <span></span><span></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a class="nav-link" href="#services">The menu</a></li>
+                <li><a class="nav-link" href="#gallery">Selected work</a></li>
+                <li><a class="nav-link" href="#about">The studio</a></li>
+                <li><a class="nav-link nav-cta" href="#contact">Book a visit <span aria-hidden="true">↗</span></a></li>
+            </ul>
         </nav>
     </header>
 
-    <section id="home" class="hero">
-        <div class="hero-decor top-left"></div>
-        <div class="hero-decor top-right"></div>
-        <div class="hero-decor bottom-left"></div>
-        <div class="hero-decor bottom-right"></div>
-        <div class="hero-content">
-            <div class="hero-badge">✨ Nail Artist ✨</div>
-            <h2 class="hero-title">Where Beauty Blooms</h2>
-            <p class="hero-subtitle">Glamorous nails, blooming with elegance for every special moment</p>
-            <div class="hero-buttons">
-                <a href="#gallery" class="btn btn-primary">View My Work</a>
-                <a href="#contact" class="btn btn-secondary">Book Appointment</a>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <span>Scroll</span>
-            <i class="fas fa-chevron-down"></i>
-        </div>
-    </section>
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-paper-grain" aria-hidden="true"></div>
+            <div class="container hero-layout">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="eyebrow-rule"></span> A considered nail studio</p>
+                    <h1>Small details.<br><em>A lasting</em><br>feeling.</h1>
+                    <p class="hero-intro">Manicures and hand-finished nail art, created with care by Megan. A little time for yourself, and something beautiful to take with you.</p>
+                    <div class="hero-actions">
+                        <a class="button button-dark" href="#contact">Request an appointment <span aria-hidden="true">↗</span></a>
+                        <a class="quiet-link" href="#services">Explore the service menu <span aria-hidden="true">↓</span></a>
+                    </div>
+                    <div class="hero-footnote">
+                        <span class="footnote-mark" aria-hidden="true">✳</span>
+                        <span>By appointment only <span class="footnote-divider">/</span> Message for location details</span>
+                    </div>
+                </div>
 
-    <section id="services" class="services">
-        <div class="section-decor"></div>
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label">Services</span>
-                <h2 class="section-title">Blooming Beauties</h2>
-                <p class="section-subtitle">Pamper yourself with our luxurious nail treatments</p>
+                <figure class="hero-art">
+                    <div class="hero-image-frame">
+                        <img src="images/editorial-hero.jpg" alt="Soft rose manicure against a light, textured background" fetchpriority="high">
+                        <span class="image-index">THE COLOUR STUDY <b>01 / 04</b></span>
+                    </div>
+                    <figcaption class="hero-caption">
+                        <span>Beauty, in the little things.</span>
+                        <span class="caption-line" aria-hidden="true"></span>
+                        <span>01 — Rosewater</span>
+                    </figcaption>
+                    <div class="hero-side-note" aria-hidden="true">A softer kind of statement</div>
+                </figure>
             </div>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-hand-sparkles"></i>
-                    </div>
-                    <h3>Luxury Hand Spa Treatment</h3>
-                    <p>Luxury Hand Soak, Luxury Sugar Scrub, Aromatic Massage, Finished with Rich Hand Cream</p>
-                    <span class="price">R 200</span>
-                    <div class="card-shine"></div>
-                </div>
-                <div class="service-card featured">
-                    <div class="featured-badge">Popular</div>
-                    <div class="service-icon">
-                        <i class="fas fa-hand-holding-heart"></i>
-                    </div>
-                    <h3>Basic Manicure</h3>
-                    <p>Cutical Care, Shaping, Hydrating</p>
-                    <span class="price">R 150</span>
-                    <div class="card-shine"></div>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-magic"></i>
-                    </div>
-                    <h3>Gel Polish Overlay (Natural Nails)</h3>
-                    <p>Natural nails with beautiful gel polish</p>
-                    <span class="price">R 200</span>
-                    <div class="card-shine"></div>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <h3>Rubber Base Overlay (Natural Nails)</h3>
-                    <p>Stronger base for longer lasting results</p>
-                    <span class="price">R 250</span>
-                    <div class="card-shine"></div>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <h3>Soft Gel Tips (Any Color)</h3>
-                    <p>Elegant extensions in any color</p>
-                    <span class="price">R 300</span>
-                    <div class="card-shine"></div>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-paint-brush"></i>
-                    </div>
-                    <h3>Ombre Set (Natural Nails)</h3>
-                    <p>Beautiful gradient effect</p>
-                    <span class="price">R 280</span>
-                    <div class="card-shine"></div>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                    <h3>French Manicure (Natural Nails)</h3>
-                    <p>Classic timeless look</p>
-                    <span class="price">R 270</span>
-                    <div class="card-shine"></div>
-                </div>
-                <div class="service-card featured">
-                    <div class="featured-badge">Popular</div>
-                    <div class="service-icon">
-                        <i class="fas fa-spa"></i>
-                    </div>
-                    <h3>Basic Pedicure</h3>
-                    <p>Cutical Care, Shaping, Hydrating</p>
-                    <span class="price">R 150</span>
-                    <div class="card-shine"></div>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-gem"></i>
-                    </div>
-                    <h3>Polygel Extensions</h3>
-                    <p>Strong and beautiful extensions</p>
-                    <span class="price">R 250</span>
-                    <div class="card-shine"></div>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                    <h3>French Pedicure (Natural Nails)</h3>
-                    <p>Classic pedicure with French tips</p>
-                    <span class="price">R 270</span>
-                    <div class="card-shine"></div>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-palette"></i>
-                    </div>
-                    <h3>Nail Art Add Ons</h3>
-                    <p>Rhinestones, Stamp, Glitter, Glitter Fade, Ombre, French Tip, Line Art, Marble</p>
-                    <span class="price">R 10 per nail</span>
-                    <div class="card-shine"></div>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-tools"></i>
-                    </div>
-                    <h3>Product Removal / Repairs</h3>
-                    <p>Soak Off: R 50 | Repairs: R 20</p>
-                    <span class="price">R 20 - R 50</span>
-                    <div class="card-shine"></div>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="gallery" class="gallery">
-        <div class="section-decor"></div>
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label">Portfolio</span>
-                <h2 class="section-title">A Garden Of Beauty</h2>
-                <p class="section-subtitle">Each set is a unique bloom</p>
+        <section class="signature-strip" aria-label="Studio approach">
+            <div class="container signature-inner">
+                <p><span>01</span> One appointment at a time</p>
+                <p><span>02</span> Thoughtful colour, considered detail</p>
+                <p><span>03</span> Made to feel like you</p>
             </div>
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img src="images/gallery-1.svg" alt="Floral Nail Art Design">
-                    <div class="gallery-overlay">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="images/gallery-2.svg" alt="Elegant Nail Design">
-                    <div class="gallery-overlay">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="images/gallery-3.svg" alt="Romantic Nail Art">
-                    <div class="gallery-overlay">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="images/gallery-4.svg" alt="Spring Inspired Nails">
-                    <div class="gallery-overlay">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="images/gallery-5.svg" alt="Chic Nail Design">
-                    <div class="gallery-overlay">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="images/gallery-6.svg" alt="Dreamy Nail Art">
-                    <div class="gallery-overlay">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="contact" class="contact">
-        <div class="section-decor"></div>
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label">Get In Touch</span>
-                <h2 class="section-title">Book Your Bloom</h2>
-                <p class="section-subtitle">Let's create something beautiful together</p>
-            </div>
-            <div class="contact-content">
-                <div class="contact-card">
-                    <h3><span class="heart">💖</span> Connect With Me</h3>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fab fa-facebook-f"></i>
-                        </div>
-                        <div class="contact-details">
-                            <span class="contact-label">Facebook</span>
-                            <a href="https://www.facebook.com/p/Where-Beauty-Blooms-By-Megan-61572991575674/" target="_blank">Where Beauty Blooms By Megan</a>
-                        </div>
+        <section class="services-section section-pad" id="services">
+            <div class="container">
+                <div class="section-heading services-heading">
+                    <div>
+                        <p class="eyebrow"><span class="eyebrow-rule"></span> The service menu</p>
+                        <h2>Time well <em>spent.</em></h2>
                     </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-comments"></i>
-                        </div>
-                        <div class="contact-details">
-                            <span class="contact-label">Booking</span>
-                            <span>Message me on Facebook</span>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div class="contact-details">
-                            <span class="contact-label">Location</span>
-                            <span>DM for address details</span>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="far fa-clock"></i>
-                        </div>
-                        <div class="contact-details">
-                            <span class="contact-label">Hours</span>
-                            <span>By Appointment Only</span>
-                        </div>
-                    </div>
-                    <div class="social-promo">
-                        <p>Follow for nail inspo! 💕</p>
-                        <div class="social-links" style="display:flex; gap:0.8rem; justify-content:center;">
-                            <a href="#" aria-label="Instagram" class="social-btn" style="width:48px;height:48px;background:linear-gradient(135deg,#ec4899,#a855f7);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;"><i class="fab fa-instagram" style="color:#fff;font-size:1.2rem;"></i></a>
-                            <a href="https://www.facebook.com/p/Where-Beauty-Blooms-By-Megan-61572991575674/" aria-label="Facebook" target="_blank" class="social-btn" style="width:48px;height:48px;background:linear-gradient(135deg,#ec4899,#a855f7);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;"><i class="fab fa-facebook" style="color:#fff;font-size:1.2rem;"></i></a>
-                            <a href="#" aria-label="TikTok" class="social-btn" style="width:48px;height:48px;background:linear-gradient(135deg,#ec4899,#a855f7);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;"><i class="fab fa-tiktok" style="color:#fff;font-size:1.2rem;"></i></a>
-                        </div>
-                    </div>
+                    <p class="section-intro">Choose a little reset or a set that makes a statement. Every appointment begins with a conversation about what feels right for you.</p>
                 </div>
-                <div class="contact-card form-card">
-                    <h3>Send a Message</h3>
-                    <form id="bookingForm">
-                        <div class="form-group">
-                            <input type="text" id="bookingName" placeholder="Your Beautiful Name" required>
+
+                <div class="service-menu">
+                    <article class="service-group">
+                        <div class="service-group-heading">
+                            <span class="service-number">01</span>
+                            <h3>Hands &amp; manicures</h3>
+                            <p>Care, colour and the finishing touches.</p>
                         </div>
-                        <div class="form-group">
-                            <input type="tel" id="bookingPhone" placeholder="Phone Number" required>
-                        </div>
-                        <div class="form-group">
-                            <select id="bookingService" required>
-                                <option value="">Select Desired Service</option>
-                                <option value="Luxury Hand Spa Treatment (60 Min)">Luxury Hand Spa Treatment (60 Min) - R 200</option>
-                                <option value="Basic Manicure">Basic Manicure - R 150</option>
-                                <option value="Gel Polish Overlay (Natural Nails)">Gel Polish Overlay (Natural Nails) - R 200</option>
-                                <option value="Rubber Base Overlay (Natural Nails)">Rubber Base Overlay (Natural Nails) - R 250</option>
-                                <option value="Soft Gel Tips (Any Color)">Soft Gel Tips (Any Color) - R 300</option>
-                                <option value="Ombre Set (Natural Nails)">Ombre Set (Natural Nails) - R 280</option>
-                                <option value="French Manicure (Natural Nails)">French Manicure (Natural Nails) - R 270</option>
-                                <option value="Basic Pedicure">Basic Pedicure - R 150</option>
-                                <option value="Gel Polish Overlay Pedicure">Gel Polish Overlay Pedicure - R 200</option>
-                                <option value="Polygel Extensions">Polygel Extensions - R 250</option>
-                                <option value="French Pedicure (Natural Nails)">French Pedicure (Natural Nails) - R 270</option>
-                                <option value="French Pedicure (Extensions)">French Pedicure (Extensions) - R 280</option>
-                                <option value="Nail Art Add On (Per Nail)">Nail Art Add On (Per Nail) - R 10</option>
-                                <option value="Product Removal">Product Removal / Soak - R 50</option>
-                                <option value="Repairs">Repairs - R 20</option>
-                                <option value="Something Else">Something Else</option>
-                            </select>
-                        </div>
-                        <div class="form-group datetime-field">
-                            <div class="datetime-display" id="bookingDateDisplay" aria-hidden="true">
-                                <i class="far fa-calendar"></i>
-                                <span class="datetime-label">Date</span>
-                                <span class="datetime-text">Select</span>
+                        <div class="service-list">
+                            <div class="service-row">
+                                <div><h4>Basic manicure</h4><p>Cuticle care, shaping and hydration.</p></div>
+                                <span class="service-price">R 150</span>
                             </div>
-                            <input type="date" id="bookingDate" required aria-label="Appointment date">
-                        </div>
-                        <div class="form-group datetime-field">
-                            <div class="datetime-display" id="bookingTimeDisplay" aria-hidden="true">
-                                <i class="far fa-clock"></i>
-                                <span class="datetime-label">Time</span>
-                                <span class="datetime-text">Select</span>
+                            <div class="service-row">
+                                <div><h4>Luxury hand spa <small>60 min</small></h4><p>Soak, sugar scrub, aromatic massage and rich hand cream.</p></div>
+                                <span class="service-price">R 200</span>
                             </div>
-                            <input type="time" id="bookingTime" required aria-label="Appointment time">
+                            <div class="service-row">
+                                <div><h4>Gel polish overlay</h4><p>A lasting colour finish on natural nails.</p></div>
+                                <span class="service-price">R 200</span>
+                            </div>
+                            <div class="service-row">
+                                <div><h4>Rubber base overlay</h4><p>Flexible support for natural nails.</p></div>
+                                <span class="service-price">R 250</span>
+                            </div>
+                            <div class="service-row">
+                                <div><h4>French manicure</h4><p>A clean, timeless finish on natural nails.</p></div>
+                                <span class="service-price">R 270</span>
+                            </div>
+                            <div class="service-row">
+                                <div><h4>Ombre set</h4><p>A soft gradient on natural nails.</p></div>
+                                <span class="service-price">R 280</span>
+                            </div>
+                            <div class="service-row">
+                                <div><h4>Nail art add-ons</h4><p>Details are priced per nail.</p></div>
+                                <span class="service-price">R 10 <small>/ nail</small></span>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <textarea id="bookingMessage" placeholder="Tell me about your dream nails... inspiration, etc." rows="4"></textarea>
+                    </article>
+
+                    <article class="service-group">
+                        <div class="service-group-heading">
+                            <span class="service-number">02</span>
+                            <h3>Extensions &amp; detail</h3>
+                            <p>Shape, length and a little more personality.</p>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-full">Book Appointment <i class="fas fa-paper-plane"></i></button>
-                    </form>
-                    <div id="bookingSuccess" style="display:none; margin-top:1rem; padding:1rem; background:#d1fae5; color:#065f46; border-radius:12px; text-align:center;">
-                        Booking request sent! I'll get back to you soon.
+                        <div class="service-list">
+                            <div class="service-row">
+                                <div><h4>Soft gel tips</h4><p>Lightweight extensions, finished in any colour.</p></div>
+                                <span class="service-price">R 300</span>
+                            </div>
+                            <div class="service-row">
+                                <div><h4>Polygel extensions</h4><p>Custom-shaped extensions with a durable finish.</p></div>
+                                <span class="service-price">R 250</span>
+                            </div>
+                            <div class="service-row">
+                                <div><h4>Product removal</h4><p>Soak-off for existing product.</p></div>
+                                <span class="service-price">R 50</span>
+                            </div>
+                            <div class="service-row">
+                                <div><h4>Nail repairs</h4><p>Repair pricing is per nail.</p></div>
+                                <span class="service-price">R 20</span>
+                            </div>
+                        </div>
+                        <div class="service-aside">
+                            <span class="aside-flower" aria-hidden="true">✳</span>
+                            <p>Not sure what to choose?<br><a href="#contact">Tell Megan what you have in mind <span aria-hidden="true">↗</span></a></p>
+                        </div>
+                    </article>
+
+                    <article class="service-group">
+                        <div class="service-group-heading">
+                            <span class="service-number">03</span>
+                            <h3>Pedicures</h3>
+                            <p>A little care, from heel to toe.</p>
+                        </div>
+                        <div class="service-list">
+                            <div class="service-row">
+                                <div><h4>Basic pedicure</h4><p>Cuticle care, shaping and hydration.</p></div>
+                                <span class="service-price">R 150</span>
+                            </div>
+                            <div class="service-row">
+                                <div><h4>Gel polish overlay</h4><p>A polished colour finish for toes.</p></div>
+                                <span class="service-price">R 200</span>
+                            </div>
+                            <div class="service-row">
+                                <div><h4>French pedicure</h4><p>Classic French finish on natural nails.</p></div>
+                                <span class="service-price">R 270</span>
+                            </div>
+                            <div class="service-row">
+                                <div><h4>French pedicure extensions</h4><p>French finish with extensions.</p></div>
+                                <span class="service-price">R 280</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <p class="price-note">Prices are in South African rand. If you have a question about a service or add-on, include it in your booking message.</p>
+            </div>
+        </section>
+
+        <section class="portfolio-section section-pad" id="gallery">
+            <div class="container">
+                <div class="section-heading portfolio-heading">
+                    <div>
+                        <p class="eyebrow"><span class="eyebrow-rule"></span> A few recent details</p>
+                        <h2>Made by hand.<br><em>Worn your way.</em></h2>
+                    </div>
+                    <p class="section-intro">A small collection of colour, shape and finish. Your next set can be a starting point—or something entirely your own.</p>
+                </div>
+
+                <div class="portfolio-grid">
+                    <figure class="portfolio-card portfolio-card-large">
+                        <div class="portfolio-image"><img src="images/gallery-porcelain.jpg" alt="Natural, softly polished manicure in warm neutral tones" loading="lazy"></div>
+                        <figcaption><span>01 / Soft neutrals</span><span>Quietly classic</span></figcaption>
+                    </figure>
+                    <figure class="portfolio-card portfolio-card-offset">
+                        <div class="portfolio-image"><img src="images/gallery-tortoise.jpg" alt="Glossy dark manicure with tortoiseshell accent nails" loading="lazy"></div>
+                        <figcaption><span>02 / Tortoiseshell</span><span>A little contrast</span></figcaption>
+                    </figure>
+                    <figure class="portfolio-card portfolio-card-third">
+                        <div class="portfolio-image"><img src="images/gallery-mauve.jpg" alt="Mauve and cream manicure with subtle shimmer accents" loading="lazy"></div>
+                        <figcaption><span>03 / Mauve study</span><span>Colour, considered</span></figcaption>
+                    </figure>
+                    <figure class="portfolio-card portfolio-card-wide">
+                        <div class="portfolio-image"><img src="images/gallery-cream.jpg" alt="Sheer cream manicure in soft natural light" loading="lazy"></div>
+                        <figcaption><span>04 / Barely there</span><span>Simple, beautifully done</span></figcaption>
+                    </figure>
+                </div>
+                <p class="portfolio-note">Images are visual inspiration. Megan will help you adapt a look to your own nails and style.</p>
+            </div>
+        </section>
+
+        <section class="studio-section" id="about">
+            <div class="studio-orbit studio-orbit-one" aria-hidden="true"></div>
+            <div class="studio-orbit studio-orbit-two" aria-hidden="true"></div>
+            <div class="container studio-layout">
+                <p class="studio-index">A note from the studio <span>— 01</span></p>
+                <div class="studio-quote">
+                    <span class="quote-mark" aria-hidden="true">“</span>
+                    <h2>Beauty doesn’t need to be loud to be <em>remembered.</em></h2>
+                </div>
+                <div class="studio-copy">
+                    <p>Where Beauty Blooms is Megan’s little corner for thoughtful nail care and expressive detail. Come as you are; leave with something that feels like you.</p>
+                    <a class="quiet-link quiet-link-light" href="#contact">Come say hello <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="booking-section section-pad" id="contact">
+            <div class="container">
+                <div class="section-heading booking-heading">
+                    <div>
+                        <p class="eyebrow"><span class="eyebrow-rule"></span> Your time, your way</p>
+                        <h2>Let’s make a<br><em>little time for you.</em></h2>
+                    </div>
+                    <p class="section-intro">Send an appointment request and Megan will be in touch to confirm the details. Appointments are by arrangement.</p>
+                </div>
+
+                <div class="booking-layout">
+                    <aside class="contact-note">
+                        <span class="contact-note-label">A few useful details</span>
+                        <div class="contact-detail">
+                            <span class="contact-detail-icon" aria-hidden="true">01</span>
+                            <div><h3>By appointment</h3><p>Choose your preferred date and time. Megan will contact you to confirm availability.</p></div>
+                        </div>
+                        <div class="contact-detail">
+                            <span class="contact-detail-icon" aria-hidden="true">02</span>
+                            <div><h3>Location</h3><p>Address details are shared privately when your appointment is confirmed.</p></div>
+                        </div>
+                        <div class="contact-detail">
+                            <span class="contact-detail-icon" aria-hidden="true">03</span>
+                            <div><h3>Prefer to message?</h3><p><a href="https://www.facebook.com/p/Where-Beauty-Blooms-By-Megan-61572991575674/" target="_blank" rel="noopener noreferrer">Find Megan on Facebook <span aria-hidden="true">↗</span></a></p></div>
+                        </div>
+                        <div class="contact-signoff">
+                            <span class="signoff-rule"></span>
+                            <span>Looking forward to meeting you.</span>
+                        </div>
+                    </aside>
+
+                    <div class="booking-card">
+                        <div class="booking-card-heading">
+                            <div><span class="booking-step">Appointment request</span><h3>Tell me what you’re dreaming of.</h3></div>
+                            <span class="booking-spark" aria-hidden="true">✳</span>
+                        </div>
+                        <form id="bookingForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="bookingName">Your name</label>
+                                    <input type="text" id="bookingName" name="name" placeholder="How should I address you?" autocomplete="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="bookingPhone">Phone number</label>
+                                    <input type="tel" id="bookingPhone" name="phone" placeholder="Best number to reach you" autocomplete="tel" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="bookingService">Service</label>
+                                <select id="bookingService" name="service" required>
+                                    <option value="">Choose a service</option>
+                                    <option value="Luxury Hand Spa Treatment (60 Min)">Luxury Hand Spa Treatment (60 Min) — R 200</option>
+                                    <option value="Basic Manicure">Basic Manicure — R 150</option>
+                                    <option value="Gel Polish Overlay (Natural Nails)">Gel Polish Overlay (Natural Nails) — R 200</option>
+                                    <option value="Rubber Base Overlay (Natural Nails)">Rubber Base Overlay (Natural Nails) — R 250</option>
+                                    <option value="Soft Gel Tips (Any Color)">Soft Gel Tips (Any Color) — R 300</option>
+                                    <option value="Ombre Set (Natural Nails)">Ombre Set (Natural Nails) — R 280</option>
+                                    <option value="French Manicure (Natural Nails)">French Manicure (Natural Nails) — R 270</option>
+                                    <option value="Basic Pedicure">Basic Pedicure — R 150</option>
+                                    <option value="Gel Polish Overlay Pedicure">Gel Polish Overlay Pedicure — R 200</option>
+                                    <option value="Polygel Extensions">Polygel Extensions — R 250</option>
+                                    <option value="French Pedicure (Natural Nails)">French Pedicure (Natural Nails) — R 270</option>
+                                    <option value="French Pedicure (Extensions)">French Pedicure (Extensions) — R 280</option>
+                                    <option value="Nail Art Add On (Per Nail)">Nail Art Add On (Per Nail) — R 10</option>
+                                    <option value="Product Removal">Product Removal / Soak — R 50</option>
+                                    <option value="Repairs">Repairs — R 20</option>
+                                    <option value="Something Else">Something Else</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group datetime-field">
+                                    <label for="bookingDate">Preferred date</label>
+                                    <div class="datetime-display" id="bookingDateDisplay" aria-hidden="true">
+                                        <i class="far fa-calendar"></i>
+                                        <span class="datetime-text">Choose a date</span>
+                                        <span class="datetime-arrow" aria-hidden="true">⌄</span>
+                                    </div>
+                                    <input type="date" id="bookingDate" name="date" required aria-label="Preferred appointment date">
+                                </div>
+                                <div class="form-group datetime-field">
+                                    <label for="bookingTime">Preferred time</label>
+                                    <div class="datetime-display" id="bookingTimeDisplay" aria-hidden="true">
+                                        <i class="far fa-clock"></i>
+                                        <span class="datetime-text">Choose a time</span>
+                                        <span class="datetime-arrow" aria-hidden="true">⌄</span>
+                                    </div>
+                                    <input type="time" id="bookingTime" name="time" required aria-label="Preferred appointment time">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="bookingMessage">A note for Megan <span class="label-optional">optional</span></label>
+                                <textarea id="bookingMessage" name="message" placeholder="Inspiration, a colour you love, or anything else I should know…" rows="4"></textarea>
+                            </div>
+                            <button type="submit" class="button button-dark button-submit">Send appointment request <span aria-hidden="true">↗</span></button>
+                            <p class="form-privacy">Your details are used only to follow up about this appointment request.</p>
+                        </form>
+                        <div id="bookingSuccess" class="booking-success" role="status" style="display:none;">
+                            <span class="success-mark" aria-hidden="true">✓</span>
+                            <div><h4>Request received.</h4><p>Thank you. Megan will be in touch soon to confirm your appointment.</p></div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <footer>
-        <div class="footer-decor"></div>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <span>Where Beauty Blooms By Megan</span>
-                </div>
-                <p class="footer-text">Made with love & blooming with beauty</p>
-                <p class="copyright">&copy; 2026 Where Beauty Blooms By Megan. All rights reserved.</p>
-            </div>
+    <footer class="site-footer">
+        <div class="container footer-main">
+            <a class="brand brand-footer" href="#home">
+                <span class="brand-monogram" aria-hidden="true">WB</span>
+                <span class="brand-copy">
+                    <span class="brand-name">Where Beauty Blooms</span>
+                    <span class="brand-byline">by Megan <span aria-hidden="true">·</span> nail artist</span>
+                </span>
+            </a>
+            <p class="footer-note">Made with care.<br>Worn your way.</p>
+            <a class="footer-back" href="#home">Back to the beginning <span aria-hidden="true">↑</span></a>
+        </div>
+        <div class="container footer-bottom">
+            <span>© 2026 Where Beauty Blooms by Megan</span>
+            <span>Image inspiration: <a href="https://unsplash.com/@jd_chon" target="_blank" rel="noopener noreferrer">Chelson Tamares</a>, <a href="https://unsplash.com/@jojobean24" target="_blank" rel="noopener noreferrer">Jodene Isakowitz</a>, <a href="https://unsplash.com/@b_elena" target="_blank" rel="noopener noreferrer">Bryony Elena</a>, <a href="https://unsplash.com/@newleonin" target="_blank" rel="noopener noreferrer">Patrícia Hellinger</a>, <a href="https://unsplash.com/@shalom_ej" target="_blank" rel="noopener noreferrer">Shalom Ejiofor</a> / Unsplash</span>
         </div>
     </footer>
 
@@ -382,9 +371,10 @@
                 <i class="fas fa-circle-check booking-state-icon booking-success-icon"></i>
                 <i class="fas fa-circle-exclamation booking-state-icon booking-error-icon"></i>
             </div>
-            <h3 id="bookingOverlayTitle">Booking your appointment...</h3>
-            <p id="bookingOverlayText">Please wait a moment while we send your request.</p>
-            <button type="button" class="btn btn-primary" id="bookingOverlayButton">Done</button>
+            <span class="overlay-kicker">Where Beauty Blooms</span>
+            <h3 id="bookingOverlayTitle">Sending your request…</h3>
+            <p id="bookingOverlayText">Please wait while we send your appointment request.</p>
+            <button type="button" class="button button-dark" id="bookingOverlayButton">Done</button>
         </div>
     </div>
 
@@ -394,14 +384,18 @@
         const navLinks = document.querySelectorAll('.nav-link');
 
         mobileMenu.addEventListener('click', () => {
-            mobileMenu.classList.toggle('active');
-            navMenu.classList.toggle('active');
+            const isOpen = mobileMenu.classList.toggle('is-open');
+            navMenu.classList.toggle('is-open', isOpen);
+            mobileMenu.setAttribute('aria-expanded', String(isOpen));
+            mobileMenu.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
         });
 
         navLinks.forEach(link => {
             link.addEventListener('click', () => {
-                mobileMenu.classList.remove('active');
-                navMenu.classList.remove('active');
+                mobileMenu.classList.remove('is-open');
+                navMenu.classList.remove('is-open');
+                mobileMenu.setAttribute('aria-expanded', 'false');
+                mobileMenu.setAttribute('aria-label', 'Open menu');
             });
         });
 
@@ -419,7 +413,7 @@
                 input.addEventListener('click', () => {
                     try {
                         input.showPicker();
-                    } catch (err) {
+                    } catch (error) {
                         field.classList.remove('supports-picker');
                     }
                 });
@@ -456,8 +450,8 @@
             return date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
         }
 
-        setupDateTimeField('bookingDate', 'bookingDateDisplay', 'Select', formatDateChoice);
-        setupDateTimeField('bookingTime', 'bookingTimeDisplay', 'Select', formatTimeChoice);
+        setupDateTimeField('bookingDate', 'bookingDateDisplay', 'Choose a date', formatDateChoice);
+        setupDateTimeField('bookingTime', 'bookingTimeDisplay', 'Choose a time', formatTimeChoice);
     </script>
 
     <script type="module">
@@ -476,8 +470,8 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
-
         const bookingForm = document.getElementById('bookingForm');
+
         if (bookingForm) {
             const submitButton = bookingForm.querySelector('button[type="submit"]');
             const originalButtonHTML = submitButton.innerHTML;
@@ -513,17 +507,17 @@
                 hideBookingOverlay();
             });
 
-            bookingForm.addEventListener('submit', async function(e) {
-                e.preventDefault();
+            bookingForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
                 if (isSubmitting) return;
 
                 isSubmitting = true;
                 submitButton.disabled = true;
-                submitButton.innerHTML = 'Sending... <i class="fas fa-spinner fa-spin"></i>';
+                submitButton.innerHTML = 'Sending… <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>';
                 showBookingOverlay(
                     'loading',
-                    'Booking your appointment...',
-                    "Please wait a moment while we send your request. Slow connections can take a little longer, so please don't tap again.",
+                    'Sending your request…',
+                    'Please wait a moment while we send your appointment request.',
                     null
                 );
 
@@ -539,26 +533,25 @@
                 };
 
                 try {
-                    const bookingsRef = ref(db, 'bookings');
-                    const newBookingRef = push(bookingsRef);
+                    const newBookingRef = push(ref(db, 'bookings'));
                     await set(newBookingRef, booking);
 
                     bookingForm.style.display = 'none';
-                    document.getElementById('bookingSuccess').style.display = 'block';
+                    document.getElementById('bookingSuccess').style.display = 'flex';
 
                     const firstName = booking.name.trim().split(/\s+/)[0] || 'there';
                     showBookingOverlay(
                         'success',
-                        'Appointment requested!',
-                        `Thank you, ${firstName}! I'll contact you soon to confirm your appointment.`,
+                        'A lovely choice, ' + firstName + '.',
+                        'Your appointment request is with Megan. She’ll be in touch soon to confirm the details.',
                         'Done'
                     );
                 } catch (error) {
                     console.error('Booking failed:', error);
                     showBookingOverlay(
                         'error',
-                        'Something went wrong',
-                        'We could not send your request. Please check your connection and try again.',
+                        'We couldn’t send that just yet.',
+                        'Please check your connection and try again, or message Megan on Facebook.',
                         'Try again'
                     );
                 }
@@ -569,8 +562,8 @@
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js').catch((err) => {
-                    console.warn('Service worker registration failed:', err);
+                navigator.serviceWorker.register('sw.js').catch((error) => {
+                    console.warn('Service worker registration failed:', error);
                 });
             });
         }
