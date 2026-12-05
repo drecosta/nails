@@ -93,7 +93,7 @@
                     <p class="section-intro">Choose a little reset or a set that makes a statement. Every appointment begins with a conversation about what feels right for you.</p>
                 </div>
 
-                <div class="service-menu">
+            <div class="service-menu" id="serviceMenu">
                     <article class="service-group">
                         <div class="service-group-heading">
                             <span class="service-number">01</span>
@@ -290,23 +290,7 @@
                             <div class="form-group">
                                 <label for="bookingService">Service</label>
                                 <select id="bookingService" name="service" required>
-                                    <option value="">Choose a service</option>
-                                    <option value="Luxury Hand Spa Treatment (60 Min)">Luxury Hand Spa Treatment (60 Min) — R 200</option>
-                                    <option value="Basic Manicure">Basic Manicure — R 150</option>
-                                    <option value="Gel Polish Overlay (Natural Nails)">Gel Polish Overlay (Natural Nails) — R 200</option>
-                                    <option value="Rubber Base Overlay (Natural Nails)">Rubber Base Overlay (Natural Nails) — R 250</option>
-                                    <option value="Soft Gel Tips (Any Color)">Soft Gel Tips (Any Color) — R 300</option>
-                                    <option value="Ombre Set (Natural Nails)">Ombre Set (Natural Nails) — R 280</option>
-                                    <option value="French Manicure (Natural Nails)">French Manicure (Natural Nails) — R 270</option>
-                                    <option value="Basic Pedicure">Basic Pedicure — R 150</option>
-                                    <option value="Gel Polish Overlay Pedicure">Gel Polish Overlay Pedicure — R 200</option>
-                                    <option value="Polygel Extensions">Polygel Extensions — R 250</option>
-                                    <option value="French Pedicure (Natural Nails)">French Pedicure (Natural Nails) — R 270</option>
-                                    <option value="French Pedicure (Extensions)">French Pedicure (Extensions) — R 280</option>
-                                    <option value="Nail Art Add On (Per Nail)">Nail Art Add On (Per Nail) — R 10</option>
-                                    <option value="Product Removal">Product Removal / Soak — R 50</option>
-                                    <option value="Repairs">Repairs — R 20</option>
-                                    <option value="Something Else">Something Else</option>
+                                <option value="">Choose a service</option>
                                 </select>
                             </div>
                             <div class="form-row">
@@ -319,15 +303,13 @@
                                     </div>
                                     <input type="date" id="bookingDate" name="date" required aria-label="Preferred appointment date">
                                 </div>
-                                <div class="form-group datetime-field">
-                                    <label for="bookingTime">Preferred time</label>
-                                    <div class="datetime-display" id="bookingTimeDisplay" aria-hidden="true">
-                                        <i class="far fa-clock"></i>
-                                        <span class="datetime-text">Choose a time</span>
-                                        <span class="datetime-arrow" aria-hidden="true">⌄</span>
-                                    </div>
-                                    <input type="time" id="bookingTime" name="time" required aria-label="Preferred appointment time">
-                                </div>
+                        <div class="form-group">
+                            <label for="bookingTime">Available appointment time</label>
+                            <select id="bookingTime" name="time" required disabled>
+                                <option value="">Choose a service and date first</option>
+                            </select>
+                        </div>
+                        <p class="availability-message" id="availabilityMessage" role="status" aria-live="polite">Choose a service and date to see available times.</p>
                             </div>
                             <div class="form-group">
                                 <label for="bookingMessage">A note for Megan <span class="label-optional">optional</span></label>
@@ -442,21 +424,12 @@
             });
         }
 
-        function formatTimeChoice(value) {
-            const [hours, minutes] = value.split(':').map(Number);
-            if (Number.isNaN(hours)) return value;
-            const date = new Date();
-            date.setHours(hours, minutes || 0, 0, 0);
-            return date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-        }
-
         setupDateTimeField('bookingDate', 'bookingDateDisplay', 'Choose a date', formatDateChoice);
-        setupDateTimeField('bookingTime', 'bookingTimeDisplay', 'Choose a time', formatTimeChoice);
     </script>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getDatabase, ref, push, set } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+        import { getDatabase, ref, push, get, update, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBuMawZjjzJum0fy9UPw3vqwfK19uSrM9w",
@@ -470,16 +443,282 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
+        const settingsRef = ref(db, 'settings');
         const bookingForm = document.getElementById('bookingForm');
 
+        const DEFAULT_SERVICES = {
+            luxuryHandSpa: { id: 'luxuryHandSpa', name: 'Luxury Hand Spa Treatment', bookingLabel: 'Luxury Hand Spa Treatment (60 Min)', description: 'Soak, sugar scrub, aromatic massage and rich hand cream.', price: 200, priceUnit: '', durationMinutes: 60, category: 'hands', active: true },
+            basicManicure: { id: 'basicManicure', name: 'Basic Manicure', bookingLabel: 'Basic Manicure', description: 'Cuticle care, shaping and hydration.', price: 150, priceUnit: '', durationMinutes: 45, category: 'hands', active: true },
+            gelPolishOverlay: { id: 'gelPolishOverlay', name: 'Gel Polish Overlay', bookingLabel: 'Gel Polish Overlay (Natural Nails)', description: 'A lasting colour finish on natural nails.', price: 200, priceUnit: '', durationMinutes: 60, category: 'hands', active: true },
+            rubberBaseOverlay: { id: 'rubberBaseOverlay', name: 'Rubber Base Overlay', bookingLabel: 'Rubber Base Overlay (Natural Nails)', description: 'Flexible support for natural nails.', price: 250, priceUnit: '', durationMinutes: 75, category: 'hands', active: true },
+            softGelTips: { id: 'softGelTips', name: 'Soft Gel Tips', bookingLabel: 'Soft Gel Tips (Any Color)', description: 'Lightweight extensions, finished in any colour.', price: 300, priceUnit: '', durationMinutes: 90, category: 'extensions', active: true },
+            ombreSet: { id: 'ombreSet', name: 'Ombre Set', bookingLabel: 'Ombre Set (Natural Nails)', description: 'A soft gradient on natural nails.', price: 280, priceUnit: '', durationMinutes: 75, category: 'hands', active: true },
+            frenchManicure: { id: 'frenchManicure', name: 'French Manicure', bookingLabel: 'French Manicure (Natural Nails)', description: 'A clean, timeless finish on natural nails.', price: 270, priceUnit: '', durationMinutes: 60, category: 'hands', active: true },
+            basicPedicure: { id: 'basicPedicure', name: 'Basic Pedicure', bookingLabel: 'Basic Pedicure', description: 'Cuticle care, shaping and hydration.', price: 150, priceUnit: '', durationMinutes: 45, category: 'feet', active: true },
+            gelPolishPedicure: { id: 'gelPolishPedicure', name: 'Gel Polish Pedicure', bookingLabel: 'Gel Polish Overlay Pedicure', description: 'A polished colour finish for toes.', price: 200, priceUnit: '', durationMinutes: 60, category: 'feet', active: true },
+            polygelExtensions: { id: 'polygelExtensions', name: 'Polygel Extensions', bookingLabel: 'Polygel Extensions', description: 'Custom-shaped extensions with a durable finish.', price: 250, priceUnit: '', durationMinutes: 90, category: 'extensions', active: true },
+            frenchPedicure: { id: 'frenchPedicure', name: 'French Pedicure', bookingLabel: 'French Pedicure (Natural Nails)', description: 'A classic French finish on natural nails.', price: 270, priceUnit: '', durationMinutes: 60, category: 'feet', active: true },
+            frenchPedicureExtensions: { id: 'frenchPedicureExtensions', name: 'French Pedicure Extensions', bookingLabel: 'French Pedicure (Extensions)', description: 'French finish with extensions.', price: 280, priceUnit: '', durationMinutes: 75, category: 'feet', active: true },
+            nailArt: { id: 'nailArt', name: 'Nail Art Add-on', bookingLabel: 'Nail Art Add On (Per Nail)', description: 'Hand-finished details; price is per nail.', price: 10, priceUnit: 'nail', durationMinutes: 60, category: 'hands', active: true },
+            productRemoval: { id: 'productRemoval', name: 'Product Removal', bookingLabel: 'Product Removal', description: 'Soak-off for existing product.', price: 50, priceUnit: '', durationMinutes: 30, category: 'extensions', active: true },
+            repairs: { id: 'repairs', name: 'Nail Repair', bookingLabel: 'Repairs', description: 'Repair pricing is per nail.', price: 20, priceUnit: 'nail', durationMinutes: 30, category: 'extensions', active: true },
+            somethingElse: { id: 'somethingElse', name: 'Something Else', bookingLabel: 'Something Else', description: 'Have an idea in mind? Add a note for Megan.', price: null, priceUnit: '', durationMinutes: 60, category: 'other', active: true }
+        };
+        const SERVICE_GROUPS = [
+            { id: 'hands', number: '01', title: 'Hands & manicures', description: 'Care, colour and the finishing touches.' },
+            { id: 'extensions', number: '02', title: 'Extensions & detail', description: 'Shape, length and a little more personality.' },
+            { id: 'feet', number: '03', title: 'Pedicures', description: 'A little care, from heel to toe.' },
+            { id: 'other', number: '04', title: 'Something personal', description: 'Not sure what to choose? Tell Megan.' }
+        ];
+        const CLOSED_HOURS = Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map(day => [String(day), { closed: true, open: '09:00', close: '17:00' }]));
+        let settings = { bookingEnabled: false, hours: CLOSED_HOURS, dateOverrides: {}, services: Object.values(DEFAULT_SERVICES) };
+        let settingsLoaded = false;
+        let settingsLoadError = false;
+        let availabilityRequest = 0;
+        let isSubmitting = false;
+
+        const bookingService = document.getElementById('bookingService');
+        const bookingDate = document.getElementById('bookingDate');
+        const bookingTime = document.getElementById('bookingTime');
+        const availabilityMessage = document.getElementById('availabilityMessage');
+        const submitButton = bookingForm?.querySelector('button[type="submit"]');
+        bookingDate.min = new Date().toLocaleDateString('en-CA');
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, character => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[character]));
+        }
+
+        function normalizeSettings(value) {
+            const storedServices = value?.services || {};
+            const serviceEntries = Array.isArray(storedServices)
+                ? storedServices.map(service => [service.id, service])
+                : Object.entries(storedServices);
+            const serviceMap = { ...DEFAULT_SERVICES };
+            serviceEntries.forEach(([id, service]) => {
+                if (!id || !service) return;
+                serviceMap[id] = { ...(serviceMap[id] || {}), ...service, id };
+                if (service.priceOnRequest === true) serviceMap[id].price = null;
+            });
+            return {
+                bookingEnabled: value?.bookingEnabled === true,
+                hours: { ...CLOSED_HOURS, ...(value?.hours || {}) },
+                dateOverrides: value?.dateOverrides || {},
+                services: Object.values(serviceMap)
+            };
+        }
+
+        function priceText(service) {
+            if (service.priceOnRequest === true || service.price === null || service.price === undefined || service.price === '') return 'Price on request';
+            const price = Number(service.price);
+            if (!Number.isFinite(price)) return 'Price on request';
+            const amount = `R ${price.toLocaleString('en-ZA')}`;
+            return service.priceUnit ? `${amount} / ${escapeHtml(service.priceUnit)}` : amount;
+        }
+
+        function renderServiceMenu() {
+            const menu = document.getElementById('serviceMenu');
+            const activeServices = settings.services.filter(service => service.active !== false);
+            menu.innerHTML = SERVICE_GROUPS
+                .map(group => {
+                    const groupServices = activeServices.filter(service => (service.category || 'other') === group.id);
+                    if (!groupServices.length) return '';
+                    return `
+                        <article class="service-group">
+                            <div class="service-group-heading">
+                                <span class="service-number">${group.number}</span>
+                                <h3>${escapeHtml(group.title)}</h3>
+                                <p>${escapeHtml(group.description)}</p>
+                            </div>
+                            <div class="service-list">
+                                ${groupServices.map(service => `
+                                    <div class="service-row">
+                                        <div>
+                                            <h4>${escapeHtml(service.name)}</h4>
+                                            <p>${escapeHtml(service.description || '')}</p>
+                                        </div>
+                                        <span class="service-price">${priceText(service)}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            ${group.id === 'extensions' ? `
+                                <div class="service-aside">
+                                    <span class="aside-flower" aria-hidden="true">✳</span>
+                                    <p>Not sure what to choose?<br><a href="#contact">Tell Megan what you have in mind <span aria-hidden="true">↗</span></a></p>
+                                </div>
+                            ` : ''}
+                        </article>
+                    `;
+                }).join('');
+
+            const previousValue = bookingService.value;
+            const options = activeServices.map(service => {
+                if (service.priceOnRequest === true || service.price === null || service.price === undefined || service.price === '') {
+                    return `<option value="${escapeHtml(service.id)}">${escapeHtml(service.bookingLabel || service.name)} — Price on request</option>`;
+                }
+                const price = Number(service.price);
+                const priceLabel = Number.isFinite(price)
+                    ? ` — R ${price.toLocaleString('en-ZA')}${service.priceUnit ? ` / ${service.priceUnit}` : ''}`
+                    : '';
+                return `<option value="${escapeHtml(service.id)}">${escapeHtml(service.bookingLabel || service.name)}${escapeHtml(priceLabel)}</option>`;
+            }).join('');
+            bookingService.innerHTML = '<option value="">Choose a service</option>' + options;
+            if (activeServices.some(service => service.id === previousValue)) bookingService.value = previousValue;
+        }
+
+        function localDateKey(date = new Date()) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function timeToMinutes(value) {
+            const match = /^(\d{2}):(\d{2})$/.exec(value || '');
+            return match ? Number(match[1]) * 60 + Number(match[2]) : NaN;
+        }
+
+        function timeKey(minutes) {
+            const hour = String(Math.floor(minutes / 60)).padStart(2, '0');
+            const minute = String(minutes % 60).padStart(2, '0');
+            return `${hour}${minute}`;
+        }
+
+        function minutesToTime(minutes) {
+            const date = new Date();
+            date.setHours(Math.floor(minutes / 60), minutes % 60, 0, 0);
+            return date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        }
+
+        function getHoursForDate(dateKeyValue) {
+            const special = settings.dateOverrides[dateKeyValue];
+            if (special) return special.closed ? null : special;
+            const [year, month, day] = dateKeyValue.split('-').map(Number);
+            const weekday = new Date(year, month - 1, day).getDay();
+            const hours = settings.hours[String(weekday)];
+            return hours && !hours.closed ? hours : null;
+        }
+
+        function getSlotKeys(startMinutes, durationMinutes) {
+            const slotCount = Math.ceil(durationMinutes / 15);
+            return Array.from({ length: slotCount }, (_, index) => timeKey(startMinutes + index * 15));
+        }
+
+        function setAvailabilityMessage(message, tone = '') {
+            availabilityMessage.textContent = message;
+            availabilityMessage.dataset.tone = tone;
+        }
+
+        function syncSubmitState() {
+            if (!submitButton || isSubmitting) return;
+            submitButton.disabled = !settings.bookingEnabled || !bookingTime.value;
+        }
+
+        async function refreshAvailability() {
+            const requestId = ++availabilityRequest;
+            const date = bookingDate.value;
+            const serviceId = bookingService.value;
+            bookingTime.innerHTML = '<option value="">Choose a service and date first</option>';
+            bookingTime.disabled = true;
+            syncSubmitState();
+
+            if (!settingsLoaded) {
+                setAvailabilityMessage(settingsLoadError
+                    ? 'Booking settings are unavailable. Please message Megan on Facebook.'
+                    : 'Checking Megan’s current schedule…', settingsLoadError ? 'error' : '');
+                return;
+            }
+            if (!settings.bookingEnabled) {
+                setAvailabilityMessage('Online booking is being set up. Please message Megan on Facebook for now.');
+                return;
+            }
+            if (!serviceId || !date) {
+                setAvailabilityMessage('Choose a service and date to see available times.');
+                return;
+            }
+            if (date < localDateKey()) {
+                setAvailabilityMessage('Please choose today or a future date.');
+                return;
+            }
+
+            const service = settings.services.find(item => item.id === serviceId && item.active !== false);
+            const duration = Number(service?.durationMinutes);
+            if (!service || !Number.isFinite(duration) || duration < 15) {
+                setAvailabilityMessage('This service needs a valid appointment length. Please message Megan.');
+                return;
+            }
+
+            const hours = getHoursForDate(date);
+            if (!hours) {
+                setAvailabilityMessage('The studio is closed on this date. Choose another day.');
+                return;
+            }
+
+            const opening = timeToMinutes(hours.open);
+            const closing = timeToMinutes(hours.close);
+            if (!Number.isFinite(opening) || !Number.isFinite(closing) || closing <= opening) {
+                setAvailabilityMessage('The opening hours for this date are not set up yet. Please message Megan.');
+                return;
+            }
+
+            setAvailabilityMessage('Finding an available time…');
+            try {
+                const snapshot = await get(ref(db, `appointmentLocks/${date}`));
+                if (requestId !== availabilityRequest) return;
+                const busy = snapshot.val() || {};
+                const firstStart = Math.ceil(opening / 15) * 15;
+                const choices = [];
+                for (let start = firstStart; start + duration <= closing; start += 15) {
+                    const keys = getSlotKeys(start, duration);
+                    if (keys.every(key => busy[key] !== true)) {
+                        choices.push({ value: `${String(Math.floor(start / 60)).padStart(2, '0')}:${String(start % 60).padStart(2, '0')}`, label: minutesToTime(start) });
+                    }
+                }
+
+                if (!choices.length) {
+                    setAvailabilityMessage('There are no available times for this service on that day. Try another date.');
+                    return;
+                }
+
+                bookingTime.innerHTML = '<option value="">Choose an available time</option>' +
+                    choices.map(choice => `<option value="${choice.value}">${escapeHtml(choice.label)}</option>`).join('');
+                bookingTime.disabled = false;
+                setAvailabilityMessage(`${choices.length} available start time${choices.length === 1 ? '' : 's'} · appointments are held for ${duration} minutes.`);
+            } catch (error) {
+                console.error('Could not load appointment availability:', error);
+                setAvailabilityMessage('Availability is temporarily unavailable. Please message Megan on Facebook.', 'error');
+            }
+            syncSubmitState();
+        }
+
+        renderServiceMenu();
+        bookingDate.min = localDateKey();
+        bookingService.addEventListener('change', refreshAvailability);
+        bookingDate.addEventListener('change', refreshAvailability);
+        bookingTime.addEventListener('change', syncSubmitState);
+
+        onValue(settingsRef, snapshot => {
+            settings = normalizeSettings(snapshot.val());
+            settingsLoaded = true;
+            settingsLoadError = false;
+            renderServiceMenu();
+            refreshAvailability();
+        }, error => {
+            console.error('Could not load booking settings:', error);
+            settingsLoaded = false;
+            settingsLoadError = true;
+            setAvailabilityMessage('Booking settings are unavailable. Please message Megan on Facebook.', 'error');
+            syncSubmitState();
+        });
+
         if (bookingForm) {
-            const submitButton = bookingForm.querySelector('button[type="submit"]');
             const originalButtonHTML = submitButton.innerHTML;
             const overlay = document.getElementById('bookingOverlay');
             const overlayTitle = document.getElementById('bookingOverlayTitle');
             const overlayText = document.getElementById('bookingOverlayText');
             const overlayButton = document.getElementById('bookingOverlayButton');
-            let isSubmitting = false;
+            submitButton.disabled = true;
 
             function showBookingOverlay(state, title, text, buttonLabel) {
                 overlay.dataset.state = state;
@@ -521,12 +760,34 @@
                     null
                 );
 
+                const service = settings.services.find(item => item.id === bookingService.value && item.active !== false);
+                const startMinutes = timeToMinutes(bookingTime.value);
+                const durationMinutes = Number(service?.durationMinutes);
+                const slotKeys = Number.isFinite(startMinutes) && Number.isFinite(durationMinutes)
+                    ? getSlotKeys(startMinutes, durationMinutes)
+                    : [];
+                if (!settings.bookingEnabled || !service || !slotKeys.length) {
+                    isSubmitting = false;
+                    submitButton.disabled = true;
+                    submitButton.innerHTML = originalButtonHTML;
+                    await refreshAvailability();
+                    showBookingOverlay('error', 'Choose an available time first.', 'Availability may have changed. Please select a fresh appointment time.', 'Try again');
+                    return;
+                }
+
+                const price = service.priceOnRequest === true || service.price === null || service.price === undefined || service.price === ''
+                    ? NaN
+                    : Number(service.price);
                 const booking = {
                     name: document.getElementById('bookingName').value,
                     phone: document.getElementById('bookingPhone').value,
-                    service: document.getElementById('bookingService').value,
-                    requestedDate: document.getElementById('bookingDate').value,
-                    requestedTime: document.getElementById('bookingTime').value,
+                    service: service.name,
+                    serviceId: service.id,
+                    quotedPrice: Number.isFinite(price) ? price : null,
+                    durationMinutes,
+                    slotKeys,
+                    requestedDate: bookingDate.value,
+                    requestedTime: bookingTime.value,
                     message: document.getElementById('bookingMessage').value,
                     submittedAt: new Date().toISOString(),
                     status: 'pending'
@@ -534,7 +795,13 @@
 
                 try {
                     const newBookingRef = push(ref(db, 'bookings'));
-                    await set(newBookingRef, booking);
+                    const updates = { [`bookings/${newBookingRef.key}`]: booking };
+                    slotKeys.forEach(key => {
+                        updates[`appointmentLocks/${booking.requestedDate}/${key}`] = true;
+                    });
+                    // RTDB applies this multi-path update atomically. If any slot was just claimed,
+                    // its create-only security rule rejects the whole booking instead of overlapping.
+                    await update(ref(db), updates);
 
                     bookingForm.style.display = 'none';
                     document.getElementById('bookingSuccess').style.display = 'flex';
@@ -548,10 +815,11 @@
                     );
                 } catch (error) {
                     console.error('Booking failed:', error);
+                    await refreshAvailability();
                     showBookingOverlay(
                         'error',
-                        'We couldn’t send that just yet.',
-                        'Please check your connection and try again, or message Megan on Facebook.',
+                        'That time may have just been taken.',
+                        'We refreshed the available times. Choose another, or message Megan on Facebook.',
                         'Try again'
                     );
                 }

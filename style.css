@@ -1134,6 +1134,24 @@ textarea:focus-visible {
     cursor: pointer;
 }
 
+.form-group select:disabled {
+    color: #76685f;
+    cursor: not-allowed;
+    opacity: 0.72;
+}
+
+.availability-message {
+    min-height: 1.2rem;
+    margin: -0.55rem 0 1.1rem;
+    color: var(--muted);
+    font-size: 0.69rem;
+    line-height: 1.55;
+}
+
+.availability-message[data-tone="error"] {
+    color: var(--rose-dark);
+}
+
 .form-group textarea {
     min-height: 116px;
     resize: vertical;

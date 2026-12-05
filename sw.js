@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wbbm-pwa-v6';
+const CACHE_NAME = 'wbbm-pwa-v7';
 const SCOPE = self.registration.scope;
 
 const CORE_ASSETS = [
